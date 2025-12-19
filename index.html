@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>موقع خدمات - برو</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111827;
+      --card2:#0f172a;
+      --text:#f3f4f6;
+      --muted:#9ca3af;
+      --line:rgba(255,255,255,.08);
+      --gold:#ffbb00;
+      --accent:#22c55e;
+      --danger:#ef4444;
+      --shadow: 0 20px 50px rgba(0,0,0,.5);
+      --radius:20px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at 0% 0%, rgba(255,187,0,0.1), transparent 40%),
+                  radial-gradient(circle at 100% 100%, rgba(34,197,94,0.08), transparent 40%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      padding:14px 10px 100px;
+    }
+
+    .app{
+      width:100%;
+      max-width:460px;
+      min-height: calc(100vh - 28px);
+      position:relative;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter: blur(15px);
+      background: rgba(11, 15, 20, 0.7);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:12px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom:15px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand .title{
+      font-weight:900;
+      font-size:13px;
+      background: linear-gradient(to right, #fff, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .status-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      font-size:11px;
+    }
+    .dot{
+      width:7px;height:7px;border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .card{
+      background: linear-gradient(165deg, rgba(255,255,255,.06), rgba(255,255,255,.01));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      backdrop-filter: blur(5px);
+    }
+
+    .screen{ display:none; }
+    .screen.active{ display:block; }
+
+    .h1{ font-size:18px; font-weight:900; margin:0 0 10px; }
+    .sub{ margin:0 0 16px; color:var(--muted); font-size:13px; line-height:1.6; }
+
+    .field{ display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+    input, select{
+      width:100%; padding:14px; border-radius:15px; border:1px solid var(--line);
+      background: rgba(0,0,0,.3); color:var(--text); outline:none; font-size:14px;
+      transition: 0.3s;
+    }
+    input:focus{ border-color: var(--gold); box-shadow: 0 0 15px rgba(255,187,0,0.1); }
+
+    .btn{
+      width:100%; padding:14px; border-radius:15px; border:none;
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      color:#000; font-weight:800; cursor:pointer; transition:0.2s;
+    }
+    .btn:active{ transform: scale(0.97); }
+
+    .btn2{
+      padding:8px 16px; border-radius:12px; border:1px solid var(--line);
+      background: rgba(255,255,255,.05); color:var(--text); cursor:pointer; font-size:12px;
+    }
+
+    .hero-ad{
+      width:100%; height:190px; border-radius: var(--radius); margin-bottom: 20px;
+      background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.6)), url('https://placehold.co/800x450/111827/ffbb00?text=إعلانك+هنا+HD') center/cover;
+      border: 1px solid var(--line); position:relative; overflow:hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .swipe-nav{ display: flex; gap: 12px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
+    .swipe-nav::-webkit-scrollbar { display: none; }
+
+    .nav-card{
+      min-width: 105px; padding: 18px 10px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line); border-radius: 18px; text-align: center;
+      cursor: pointer; transition: 0.3s;
+    }
+    .nav-card.active{ border-color: var(--gold); background: rgba(255,187,0,0.1); transform: translateY(-3px); }
+
+    .list .item{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:15px; border-radius:18px; border:1px solid var(--line);
+      background: rgba(255,255,255,.02); margin-bottom:10px;
+    }
+    
+    .rating-list{ max-height: 450px; overflow-y: auto; padding-right: 5px; }
+    .rating-item{
+      display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.03);
+      padding: 12px; border-radius: 18px; margin-bottom: 10px; border: 1px solid var(--line);
+    }
+    .rating-item img{ width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+    .rating-info{ flex: 1; }
+    .rating-info b{ font-size: 14px; display: block; }
+    .rating-info span{ font-size: 11px; color: var(--muted); }
+    
+    /* نجوم عشوائية */
+    .random-stars { color: var(--gold); font-size: 10px; margin-top: 2px; }
+
+    /* نظام التقييم التفاعلي */
+    .star-rating-box { display: flex; gap: 4px; }
+    .star { cursor: pointer; font-size: 20px; color: rgba(255,255,255,0.1); transition: 0.2s; }
+    .star.selected { color: var(--gold); }
+
+    .tabs{ position:fixed; bottom:0; left:0; right:0; display:flex; justify-content:center; padding:15px; z-index:100; }
+    .tabs .bar{
+      width:100%; max-width:440px; display:flex; gap:5px; padding:8px;
+      border-radius: 25px; border:1px solid var(--line);
+      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(20px);
+    }
+    .tab{
+      flex:1; text-align:center; padding:12px 5px; border-radius:20px;
+      border:none; background: transparent; color: var(--muted);
+      cursor:pointer; font-weight:700; font-size:10px;
+    }
+    .tab.active{ color: var(--gold); background: rgba(255,187,0,0.1); }
+    .tab .t-icon{ font-size: 18px; display:block; margin-bottom: 4px; }
+
+    .hideTabs .tabs{ display:none; }
+  </style>
+</head>
+
+<body>
+  <div class="app" id="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="title">موقع خدمات <span id="userNameTop" style="color:var(--muted); font-size:10px; margin-right:5px"></span></div>
+      </div>
+    </div>
+
+    <section class="screen active" id="screenLogin">
+      <div class="card">
+        <h1 class="h1">إنشاء حساب</h1>
+        <p class="sub">سجل بياناتك للبدء في استخدام خدماتنا.</p>
+        <div class="field"><input id="regName" type="text" placeholder="الاسم الثلاثي"></div>
+        <div class="field"><input id="email" type="email" placeholder="البريد الإلكتروني"></div>
+        <div class="field"><input id="password" type="password" placeholder="كلمة المرور"></div>
+        <button class="btn" onclick="login()">إنشاء والدخول</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenGov">
+      <div class="card">
+        <h1 class="h1">الموقع</h1>
+        <p class="sub">حدد محافظتك الحالية من محافظات العراق الـ 18.</p>
+        <div class="field">
+          <select id="govSelect">
+            <option value="">-- اختر محافظتك --</option>
+            <option>بغداد</option><option>البصرة</option><option>نينوى</option>
+            <option>أربيل</option><option>النجف</option><option>كربلاء</option>
+            <option>ذي قار</option><option>بابل</option><option>ديالى</option>
+            <option>كركوك</option><option>الأنبار</option><option>صلاح الدين</option>
+            <option>واسط</option><option>ميسان</option><option>الديوانية</option>
+            <option>المثنى</option><option>السليمانية</option><option>دهوك</option>
+          </select>
+        </div>
+        <button class="btn" onclick="saveGov()">استمرار</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenApp">
+      
+      <div class="screen active" id="tabHome">
+        <div class="card">
+          <div class="hero-ad"></div>
+          <div class="swipe-nav">
+            <div class="nav-card active" id="navServices" onclick="setHomeCategory('Services')"><span class="icon">🛠️</span><b>الخدمات</b></div>
+            <div class="nav-card" id="navRealEstate" onclick="setHomeCategory('RealEstate')"><span class="icon">🏢</span><b>العقارات</b></div>
+            <div class="nav-card" id="navDelivery" onclick="setHomeCategory('Delivery')"><span class="icon">🛵</span><b>توصيل</b></div>
+          </div>
+          <div class="content-view" id="homeContentView">
+            <div class="list">
+               <div class="item" onclick="toast('كهربائي')"><b>كهربائي</b><span>✨</span></div>
+               <div class="item" onclick="toast('سباك')"><b>سباك</b><span>✨</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" id="tabNoti">
+        <div class="card">
+          <h1 class="h1">🔔 الإشعارات</h1>
+          <div class="list"><div class="item"><b>تنبيه</b><br><small>أهلاً بك في خدمات العراق</small></div></div>
+        </div>
+      </div>
+
+      <div class="screen" id="tabRate">
+        <div class="card">
+          <h1 class="h1">⭐ قيم المهنيين</h1>
+          <div class="rating-list" id="ratingList">
+            </div>
+        </div>
+      </div>
+
+      <div class="screen" id="tabNews">
+        <div class="card">
+          <h1 class="h1">🎁 عروض حصرية</h1>
+          <div class="list">
+            <div class="item"><b>خصم 50% للجدد</b><span>🔥</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" id="tabMeters">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h1 class="h1" style="margin:0">⚙️ الإعدادات</h1>
+            <div class="status-pill"><span id="statusText">متصل</span></div>
+          </div>
+          <div class="list">
+            <div class="item"><div style="width:100%"><b>👤 الاسم الثلاثي</b><input type="text" id="userName" style="margin-top:8px; border:none; background:rgba(255,255,255,0.05);"></div></div>
+            <div class="item"><div><b>📧 البريد</b><br><span id="set_email" style="color:var(--gold); font-size:12px;">-</span></div></div>
+            <div class="item"><div><b>📍 المحافظة</b><br><span id="set_gov" style="color:var(--gold); font-size:12px;">-</span></div></div>
+            <button class="btn" style="background: linear-gradient(135deg, #25d366, #128c7e); color:#fff; margin-top:10px;" onclick="window.open('https://wa.me/9647814023690')">💬 واتساب</button>
+            <button class="btn" style="background: linear-gradient(135deg, #ef4444, #991b1b); color:#fff; margin-top:10px;" onclick="logout()">🏃 تسجيل الخروج</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="bar">
+      <button class="tab" id="btnNoti" onclick="switchTab('Noti')"><span class="t-icon">🔔</span>إشعارات</button>
+      <button class="tab" id="btnRate" onclick="switchTab('Rate')"><span class="t-icon">⭐</span>تقييم</button>
+      <button class="tab" id="btnNews" onclick="switchTab('News')"><span class="t-icon">🎁</span>العروض</button>
+      <button class="tab" id="btnMeters" onclick="switchTab('Meters')"><span class="t-icon">⚙️</span>إعدادات</button>
+      <button class="tab active" id="btnHome" onclick="switchTab('Home')"><span class="t-icon">🏠</span>الرئيسية</button>
+    </div>
+  </div>
+
+  <script>
+    const screenLogin = document.getElementById('screenLogin');
+    const screenGov = document.getElementById('screenGov');
+    const screenApp = document.getElementById('screenApp');
+
+    // مصفوفة المهنيين
+    const professionals = [
+      {id:1, name:"أحمد جاسم", job:"كهربائي"}, {id:2, name:"علي حسين", job:"سباك"},
+      {id:3, name:"حسين مطر", job:"فني تكييف"}, {id:4, name:"مصطفى عادل", job:"نجار"},
+      {id:5, name:"عباس لفتة", job:"صباغ"}, {id:6, name:"محمد رضا", job:"بناء"},
+      {id:7, name:"حسن كريم", job:"حداد"}, {id:8, name:"عمر خالد", job:"ستلايت"},
+      {id:9, name:"خالد وليد", job:"ميكانيكي"}, {id:10, name:"زيد سعد", job:"توصيل"}
+    ];
+
+    function login(){
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('email').value;
+      if(!name || !email) return;
+      localStorage.setItem('svc_name', name);
+      localStorage.setItem('svc_email', email);
+      screenLogin.classList.remove('active');
+      screenGov.classList.add('active');
+    }
+
+    function saveGov(){
+      const g = document.getElementById('govSelect').value;
+      if(!g) return;
+      localStorage.setItem('svc_gov', g);
+      location.reload(); 
+    }
+
+    function switchTab(name){
+      const map = { Home: 'tabHome', Noti: 'tabNoti', Rate: 'tabRate', News: 'tabNews', Meters: 'tabMeters' };
+      Object.values(map).forEach(id => document.getElementById(id).classList.remove('active'));
+      document.getElementById(map[name]).classList.add('active');
+      ['Home','Noti','Rate','News','Meters'].forEach(b => document.getElementById('btn'+b).classList.toggle('active', b === name));
+      
+      if(name === 'Meters'){
+        document.getElementById('set_email').textContent = localStorage.getItem('svc_email');
+        document.getElementById('set_gov').textContent = localStorage.getItem('svc_gov');
+        document.getElementById('userName').value = localStorage.getItem('svc_name');
+      }
+      if(name === 'Rate') renderProfessionals();
+    }
+
+    // عرض المهنيين مع نجوم عشوائية ونظام تقييم
+    function renderProfessionals(){
+      const container = document.getElementById('ratingList');
+      container.innerHTML = "";
+      professionals.forEach(p => {
+        const rand = Math.floor(Math.random() * 2) + 3; // نجوم عشوائية 3-5
+        const div = document.createElement('div');
+        div.className = "rating-item";
+        div.innerHTML = `
+          <img src="https://i.pravatar.cc/150?u=${p.id}">
+          <div class="rating-info">
+            <b>${p.name}</b><span>${p.job}</span>
+            <div class="random-stars">${"★".repeat(rand)}</div>
+          </div>
+          <div id="stars_${p.id}" class="star-rating-box">
+             <span class="btn2" onclick="showStarSystem(${p.id})">قيم الآن</span>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // إظهار نظام الـ 5 نجوم عند الضغط
+    function showStarSystem(id){
+      const box = document.getElementById('stars_'+id);
+      box.innerHTML = "";
+      for(let i=1; i<=5; i++){
+        const s = document.createElement('span');
+        s.className = "star";
+        s.innerHTML = "★";
+        s.onclick = () => {
+          highlightStars(id, i);
+          toast("شكراً لتقييمك!");
+        };
+        box.appendChild(s);
+      }
+    }
+
+    function highlightStars(id, count){
+      const box = document.getElementById('stars_'+id);
+      const stars = box.querySelectorAll('.star');
+      stars.forEach((s, index) => {
+        s.classList.toggle('selected', index < count);
+      });
+    }
+
+    function setHomeCategory(cat){
+      const view = document.getElementById('homeContentView');
+      if(cat === 'RealEstate') view.innerHTML = `<div style="color:#ef4444; text-align:center;">قريباً..</div>`;
+      else if(cat === 'Services') view.innerHTML = `<div class="list"><div class="item"><b>كهربائي</b><span>✨</span></div></div>`;
+      else view.innerHTML = `<div class="list"><div class="item"><b>توصيل</b><span>🚀</span></div></div>`;
+    }
+
+    function logout(){ localStorage.clear(); location.reload(); }
+
+    function toast(msg){
+      let t = document.getElementById('toast') || document.createElement('div');
+      t.id = "toast"; t.style.cssText = "position:fixed; left:50%; bottom:100px; transform:translateX(-50%); background:rgba(0,0,0,0.8); color:white; padding:10px 20px; border-radius:20px; font-size:12px; z-index:1000;";
+      document.body.appendChild(t); t.textContent = msg;
+      setTimeout(() => t.remove(), 2000);
+    }
+
+    // تحديث الاسم في الأعلى (أول كلمتين)
+    (function restore(){
+      const e = localStorage.getItem('svc_email');
+      const g = localStorage.getItem('svc_gov');
+      const n = localStorage.getItem('svc_name');
+      if(n){
+        const parts = n.split(' ');
+        document.getElementById('userNameTop').textContent = parts.slice(0, 2).join(' ');
+      }
+      if(e && g){
+        document.body.classList.remove('hideTabs');
+        screenLogin.classList.remove('active');
+        screenApp.classList.add('active');
+        switchTab('Home');
+      } else {
+        document.body.classList.add('hideTabs');
+      }
+    })();
+  </script>
+</body>
+</html>
